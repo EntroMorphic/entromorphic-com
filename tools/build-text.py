@@ -154,7 +154,10 @@ def block(node, out):
         ktext = squash(inline(k)) if k else ""
         if k:
             k.extract()
-        line = f"<strong>{squash(inline(ti))}</strong>"
+        title = squash(inline(ti))
+        if node.name == "a":  # a published entry: the title links to it
+            title = f'<a href="{html.escape(link(node))}">{title}</a>'
+        line = f"<strong>{title}</strong>"
         if ktext:
             line += f" — {ktext}"
         line += f" <small>({esc(text_of(node.select_one('.kind')))} · {esc(text_of(node.select_one('.date')))})</small>"

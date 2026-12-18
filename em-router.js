@@ -35,13 +35,17 @@
     if (!el) { window.scrollTo({ top: 0, behavior: "instant" }); return; }
     // The incoming view is still sliding up; measure where the target will rest, not where it is
     // mid-slide, and keep the scroll-padding that clears the sticky nav.
+    // Measure against <main>'s layout position (offsetTop ignores transforms), so the result is
+    // the same whether or not the slide animation has started.
     const view = document.getElementById("view");
-    let slide = 0;
+    let top = el.getBoundingClientRect().top + scrollY;
     if (view && view.contains(el)) {
-      try { slide = new DOMMatrixReadOnly(getComputedStyle(view).transform).m42; } catch (e) {}
+      let base = 0;
+      for (let n = view; n; n = n.offsetParent) base += n.offsetTop;
+      top = el.getBoundingClientRect().top - view.getBoundingClientRect().top + base;
     }
     const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - slide - pad, behavior: "instant" });
+    window.scrollTo({ top: top - pad, behavior: "instant" });
   }
 
   // Carry the new page's head metadata over, so share sheets and bookmarks see the right page.
