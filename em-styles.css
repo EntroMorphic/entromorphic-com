@@ -273,12 +273,12 @@ a.wrow:hover{background:rgba(255,255,255,0.015)}
 .wrow[hidden]{display:none}
 
 /* ---- About / team ---- */
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.person{background:var(--panel);padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.person{background:var(--panel);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;align-items:flex-start}
 .person .bio{flex:1}
 .person .tlink{margin-top:16px}
 /* Full-bleed 4:3 headshot across the top of the card, as on inlikeflynn.io */
-.person .ph.has-photo{width:calc(100% + 56px);height:auto;aspect-ratio:4/3;margin:-28px -28px 22px;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--panel2)}
+.person .ph.has-photo{width:calc(100% + 28px);height:auto;aspect-ratio:4/3;margin:-14px -14px 22px;border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--panel2)}
 .person .ph.has-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03)}
 .person .ph{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(91,157,255,0.5),rgba(63,111,255,0.15));border:1px solid var(--line2);margin-bottom:16px}
 .person .nm{font-family:var(--mono);font-size:16px;color:var(--head)}
