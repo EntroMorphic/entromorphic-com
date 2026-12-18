@@ -62,9 +62,11 @@
   }
 
   /* ---------- nav ---------- */
+  // GitHub Pages also serves /Research for Research.html, so normalise both forms.
   function currentFile() {
     const f = decodeURIComponent(location.pathname.split("/").pop() || "").toLowerCase();
-    return f === "" ? "index.html" : f;
+    if (f === "") return "index.html";
+    return /\.[a-z0-9]+$/.test(f) ? f : f + ".html";
   }
   function setActiveNav() {
     const here = currentFile();
@@ -111,6 +113,7 @@
       if (isHTML) { h1.innerHTML = h; sub.innerHTML = s; } else { h1.textContent = h; sub.textContent = s; }
     };
     const heroEl = h1.closest(".hero");
+    heroEl.classList.add("intro-done"); // swapped-in lines must not replay the entrance animation
     if (reduce) { apply(); return; }
     heroEl.classList.add("swapping");
     heroSwapT = setTimeout(() => { apply(); heroEl.classList.remove("swapping"); }, 150);
@@ -167,22 +170,25 @@
   };
 
   /* ---------- view enhancements ---------- */
-  function markLoaded(scope) {
-    const hero = scope.querySelector(".hero");
-    if (hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("loaded")));
-    const nav = document.querySelector("nav.site");
-    if (nav && !nav.classList.contains("loaded")) requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.add("loaded")));
-  }
-
+  // Reveal-on-scroll. Targets left behind by a router swap are released, so
+  // the observer never keeps a previous page's nodes alive.
   let io = null;
+  const watched = new Set();
   function bindReveal(scope) {
+    watched.forEach((e) => { if (!e.isConnected) { io.unobserve(e); watched.delete(e); } });
     const items = scope.querySelectorAll(".reveal");
     if (!items.length) return;
     if (!("IntersectionObserver" in window)) { items.forEach((e) => e.classList.add("in")); return; }
     if (!io) io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); watched.delete(e.target); } });
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-    items.forEach((e) => io.observe(e));
+    items.forEach((e) => { io.observe(e); watched.add(e); });
+  }
+
+  // Footer years run to the current year without a yearly edit.
+  function setYear(scope) {
+    const y = String(new Date().getFullYear());
+    scope.querySelectorAll("[data-year]").forEach((e) => { e.textContent = y; });
   }
 
   // Proof-bar cells: a ring expands from the orb; each cell reveals its slice.
@@ -268,7 +274,7 @@
     injectFilters();
     convertButtons(scope);
     setActiveNav();
-    markLoaded(scope);
+    setYear(document);
     bindReveal(scope);
     bindProofbar(scope);
     bindChips(scope);
@@ -279,4 +285,11 @@
   bindNavPresets();
   window.EMEnhance(document);
   window.EMOnView(document);
+  window.EMReady = true; // read by the <head> failsafe: without it, reveal content is shown as-is
+
+  // If the orb's module graph never ran (vendor file missing, script error), show the CSS glow.
+  // Module scripts finish before the load event, so by then em-orb.js has either started or failed.
+  addEventListener("load", () => {
+    if (document.getElementById("c1") && !window.EMOrbStarted) document.documentElement.classList.add("no-webgl");
+  });
 })();

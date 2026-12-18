@@ -2,6 +2,10 @@
    One stylesheet for every page: pages carry no <style> of their own, so the
    client-side router can swap <main id="view"> without losing any CSS. */
 
+/* Fonts are served from this site (SIL OFL 1.1, licences in fonts/). */
+@font-face{font-family:"Share Tech";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/share-tech-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Share Tech Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/share-tech-mono-latin-400-normal.woff2) format("woff2")}
+
 :root{
   --bg:#000;--bg2:#0c0d10;--panel:#111215;--panel2:#141519;--panel-read:rgba(8,14,28,0.88);
   --ink:#d6e6ff;--head:#eaf2ff;--dim:#8792a6;--faint:#76809a;
@@ -24,6 +28,10 @@ a:hover{color:var(--orange)}
 
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--panel);border:1px solid var(--line2);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--head)}
 .skip:focus{top:12px}
+/* Text edition: a link in the footer, a focus-revealed link after the skip link, and a banner when JavaScript is off */
+.text-edition-note{position:relative;z-index:50;margin:0;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--dim)}
+.text-edition-note a,footer.site .bottom a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.text-edition-note a:hover,footer.site .bottom a:hover{color:var(--orange)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---- Background field (mood propagates here — one nervous system, sitewide) ---- */
@@ -297,22 +305,26 @@ footer.site .col a{display:block;font-size:14px;margin-bottom:11px;color:var(--d
 footer.site .col a:hover{color:var(--orange)}
 footer.site .bottom{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;flex-wrap:wrap}
 
-/* ---- Motion: intro + reveal ---- */
+/* ---- Motion: intro + reveal ----
+   The hero and nav intro run on CSS alone, so they never wait for JavaScript.
+   Reveal-on-scroll needs JavaScript, so it hides content only under html.js
+   (set in <head>, and removed again if em-site.js does not finish). */
+@keyframes emRise{from{transform:translateY(18px)}}
+@keyframes emFade{from{opacity:0}}
+@keyframes emNavDrop{from{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:no-preference){
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  .hero .eyebrow,.hero h1 .ln,.hero .sub,.hero .cta-row{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
   .hero h1 .ln{display:block}
-  .hero.loaded .eyebrow{opacity:1;transform:none;transition-delay:.12s}
-  .hero.loaded h1 .ln:nth-child(1){opacity:1;transform:none;transition-delay:.26s}
-  .hero.loaded h1 .ln:nth-child(2){opacity:1;transform:none;transition-delay:.38s}
-  .hero.loaded h1 .ln:nth-child(3){opacity:1;transform:none;transition-delay:.5s}
-  .hero.loaded .sub{opacity:1;transform:none;transition-delay:.68s}
-  .hero.loaded .cta-row{opacity:1;transform:none;transition-delay:.84s}
+  .hero:not(.intro-done) .eyebrow{animation:emFade .8s .12s cubic-bezier(.2,.7,.2,1) backwards,emRise .8s .12s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero:not(.intro-done) h1 .ln:nth-child(1){animation:emFade .8s .26s cubic-bezier(.2,.7,.2,1) backwards,emRise .8s .26s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero:not(.intro-done) h1 .ln:nth-child(2){animation:emFade .8s .38s cubic-bezier(.2,.7,.2,1) backwards,emRise .8s .38s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero:not(.intro-done) h1 .ln:nth-child(3){animation:emFade .8s .5s cubic-bezier(.2,.7,.2,1) backwards,emRise .8s .5s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero:not(.intro-done) .sub{animation:emFade .8s .68s cubic-bezier(.2,.7,.2,1) backwards,emRise .8s .68s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero:not(.intro-done) .cta-row{animation:emFade .8s .84s cubic-bezier(.2,.7,.2,1) backwards,emRise .8s .84s cubic-bezier(.2,.7,.2,1) backwards}
   /* fill-mode backwards: an animation that kept its end state would override the scroll blur set inline */
   .orb{animation:orbRefade 1.4s .5s cubic-bezier(.2,.7,.2,1) backwards}
-  nav.site{opacity:0;transform:translateY(-10px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-  nav.site.loaded{opacity:1;transform:none}
+  nav.site{animation:emFade .7s ease backwards,emNavDrop .7s cubic-bezier(.2,.7,.2,1) backwards}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

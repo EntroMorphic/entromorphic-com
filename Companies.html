@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ky9HDDddUNnQSm7aJ/7bqbrQVaFNp0Ypt8bdWVTiNOo=' 'sha256-Pk7HU+Gyvhc3erTT66HT9XM0ySRT+A0+pOiIFa/He6c='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://inlikeflynn.io https://*.inlikeflynn.io; object-src 'none'; base-uri 'self'; form-action 'none'" /><!-- repo copy only: the design-project preview injects its own scripts -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Companies — EntroMorphic</title>
 <meta name="description" content="Companies that have graduated from EntroMorphic. The first is Flynn, from FlynnComm: equipment-health monitoring in 8,480 bytes of firmware." />
@@ -18,22 +19,25 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#000000" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link rel="alternate" type="text/html" title="Text edition" href="text/companies.html" />
+<link rel="preload" href="fonts/share-tech-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/share-tech-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<script>document.documentElement.classList.add("js");addEventListener("load",function(){if(!window.EMReady)document.documentElement.classList.remove("js")})</script>
 <link rel="stylesheet" href="em-styles.css" />
 <script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}
 </script>
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
+<noscript><p class="text-edition-note">Text-only edition of this page: <a href="text/companies.html">text/companies.html</a></p></noscript>
 <div class="field-bg"></div>
 <div class="grid-bg"></div>
 <div class="orb-layer" aria-hidden="true"><div class="orb"><div class="ring"><canvas id="c1"></canvas></div></div></div>
 <div class="vignette" aria-hidden="true"></div>
 
 <nav class="site" aria-label="Main">
+  <a class="skip" href="text/companies.html" data-text-edition>Text-only edition of this page</a>
   <a class="brand" href="index.html"><span class="dotmark" aria-hidden="true"></span>ENTROMORPHIC <small>Research</small></a>
   <div class="links" id="site-links">
     <a href="index.html" data-key="Home">Home</a>
@@ -72,7 +76,7 @@
       <div class="visual" data-live="https://inlikeflynn.io">
         <div class="mark"><span class="big">8,480 bytes</span>on-device equipment health</div>
         <div class="stats"><span>False positives</span><b>0</b><span>Advance warning</span><b>~17 days</b><span>Runs on</span><b>the device</b></div>
-        <a class="visual-link" href="https://inlikeflynn.io" target="_blank" rel="noopener" aria-label="Visit inlikeflynn.io (opens in a new tab)"><span class="portal-hint">inlikeflynn.io<span class="live-tag"> · live</span> <span class="arw">↗</span></span></a>
+        <a class="visual-link" href="https://inlikeflynn.io" target="_blank" rel="noopener"><span class="portal-hint">inlikeflynn.io<span class="live-tag"> · live</span> <span class="arw" aria-hidden="true">↗</span></span><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
     <p class="muted small mono mt-16">Flynn is built and sold by FlynnComm, a standalone company at inlikeflynn.io. EntroMorphic keeps provenance and a stake.</p>
@@ -110,14 +114,14 @@
       <div class="col"><div class="wm">ENTROMORPHIC</div><p class="about">Independent research in computational intelligence, from mathematical discovery to working systems.</p></div>
       <div class="col"><p class="fh">Research</p><a href="Research.html">Thesis</a><a href="Research.html#methodology">Method</a><a href="Research.html#artifacts">Results</a></div>
       <div class="col"><p class="fh">Lab</p><a href="Projects.html">Projects</a><a href="Companies.html">Companies</a><a href="Writing.html">Writing</a></div>
-      <div class="col"><p class="fh">Company</p><a href="About.html">About</a><a href="About.html#work">Work with us</a><a href="mailto:hello@entromorphic.com">hello@entromorphic.com</a></div>
+      <div class="col"><p class="fh">Company</p><a href="About.html">About</a><a href="About.html#work">Work with us</a><a href="mailto:atari@entromorphic.com">atari@entromorphic.com</a></div>
     </div>
-    <div class="bottom"><span>© 2025–2026 EntroMorphic</span><span>Independent research lab</span></div>
+    <div class="bottom"><span>© 2025–<span data-year>2026</span> EntroMorphic</span><span>Independent research lab · <a href="text/companies.html" data-text-edition>Text edition</a></span></div>
   </div>
 </footer>
-<script src="em-consciousness.js"></script>
-<script src="em-site.js"></script>
-<script src="em-router.js"></script>
+<script src="em-consciousness.js" defer></script>
+<script src="em-site.js" defer></script>
+<script src="em-router.js" defer></script>
 <script type="module" src="em-orb.js"></script>
 </body>
 </html>

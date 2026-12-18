@@ -13,6 +13,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function start() {
   if (!canvas || !orbEl) return;
+  window.EMOrbStarted = true; // em-site.js shows the CSS glow if this never gets set
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
