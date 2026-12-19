@@ -279,8 +279,6 @@ a.wrow:hover{background:rgba(255,255,255,0.015)}
 .sec-label::after{content:"";flex:1;height:1px;background:var(--line2)}
 #team-top{scroll-margin-top:18px}
 .team-crew{margin-top:44px}
-.crew-hint{display:none;width:fit-content;margin:-6px 0 16px;padding:6px 14px;background:var(--panel-read);border-radius:4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.js .crew-hint{display:block}
 .person{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:6px;overflow:hidden;scroll-margin-top:calc(var(--nav-h) + 16px);transition:border-color .25s,transform .25s}
 .person:hover{border-color:rgba(91,157,255,0.45)}
 .crew .person:hover{transform:translateY(-2px)}
