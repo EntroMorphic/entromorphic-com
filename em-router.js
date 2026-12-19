@@ -125,6 +125,7 @@
       clearTimeout(saveT); remember();
       history.pushState({ url: href }, "", target.hash);
       scrollToHash(decodeURIComponent(target.hash.slice(1)));
+      dispatchEvent(new Event("em:hash")); // let page features react, as a native hashchange would
       return;
     }
     navigate(href, true, null);

@@ -273,17 +273,57 @@ a.wrow:hover{background:rgba(255,255,255,0.015)}
 .wrow[hidden]{display:none}
 
 /* ---- About / team ---- */
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.person{background:var(--panel);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;align-items:flex-start}
-.person .bio{flex:1}
-.person .tlink{margin-top:16px}
-/* Full-bleed 4:3 headshot across the top of the card, as on inlikeflynn.io */
-.person .ph.has-photo{width:calc(100% + 28px);height:auto;aspect-ratio:4/3;margin:-14px -14px 22px;border:1px solid var(--line);border-radius:0;overflow:hidden;background:var(--panel2)}
-.person .ph.has-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03)}
-.person .ph{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(91,157,255,0.5),rgba(63,111,255,0.15));border:1px solid var(--line2);margin-bottom:16px}
-.person .nm{font-family:var(--mono);font-size:16px;color:var(--head)}
-.person .rl{font-size:13px;color:var(--accent);margin-top:2px;font-family:var(--mono);letter-spacing:.04em}
-.person .bio{font-size:14.5px;color:var(--dim);line-height:1.66;margin-top:12px}
+/* ---- Team (About): a featured card plus a grid, as on inlikeflynn.io. Selecting a grid card
+   swaps it into the featured spot (em-site.js); About.html#name opens with that person featured. ---- */
+.sec-label{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:10px 14px;background:var(--panel-read);border-radius:4px;font-family:var(--mono);font-weight:400;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line2)}
+#team-top{scroll-margin-top:18px}
+.team-crew{margin-top:44px}
+.crew-hint{display:none;width:fit-content;margin:-6px 0 16px;padding:6px 14px;background:var(--panel-read);border-radius:4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.js .crew-hint{display:block}
+.person{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:6px;overflow:hidden;scroll-margin-top:calc(var(--nav-h) + 16px);transition:border-color .25s,transform .25s}
+.person:hover{border-color:rgba(91,157,255,0.45)}
+.crew .person:hover{transform:translateY(-2px)}
+.person:focus{outline:none}
+.person .ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--panel2);border-bottom:1px solid var(--line)}
+.person .ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(17,18,21,0.7) 0%,transparent 32%),radial-gradient(ellipse 90% 90% at 50% 38%,transparent 55%,rgba(0,0,0,0.38) 100%)}
+.person .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(.92) contrast(1.03)}
+#elias-franco .ph-img{object-position:50% 10%}
+#andrew-regan .ph-img{object-position:50% 6%}
+.person-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.person-role{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.person-name{margin-top:10px;font-family:var(--mono);font-weight:400;font-size:19px;line-height:1.25;color:var(--head)}
+.person-org{margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--orange)}
+.person-bio{margin-top:14px;font-size:15px;line-height:1.66;color:var(--dim)}
+.nw{white-space:nowrap}
+.person .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.person .tags li{padding:4px 10px;border:1px solid var(--line2);border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim)}
+.li-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:7px 12px 7px 10px;border:1px solid rgba(91,157,255,0.35);border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);transition:border-color .2s,color .2s,background .2s}
+.li-link svg{width:14px;height:14px;fill:currentColor}
+.li-link:hover,.li-link:focus-visible{color:var(--head);border-color:var(--accent);background:rgba(91,157,255,0.12)}
+.person-focus{all:unset;display:inline;font:inherit;color:inherit;cursor:inherit}
+.person-focus:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+/* founder / featured: photo beside the bio */
+.featured{display:grid;grid-template-columns:minmax(220px,340px) 1fr}
+.featured .ph{aspect-ratio:auto;min-height:320px;border-bottom:0;border-right:1px solid var(--line)}
+.featured .person-body{justify-content:center;padding:clamp(24px,3vw,40px)}
+.featured .person-name{font-size:clamp(22px,2.2vw,28px)}
+.featured .person-bio{max-width:62ch;font-size:16.5px}
+.featured .person-focus{cursor:default}
+/* the grid */
+.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.crew .tags{margin-bottom:18px}
+.crew .li-link{margin-top:auto}
+.js .crew .person{cursor:pointer}
+.js .crew .person::after{content:"\2191  Top";position:absolute;top:12px;right:12px;z-index:4;padding:5px 9px;border:1px solid rgba(91,157,255,0.45);border-radius:2px;background:rgba(0,0,0,0.72);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--head);opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s;pointer-events:none}
+.js .crew .person:hover::after,.js .crew .person:focus-within::after{opacity:1;transform:none}
+@media (max-width:960px){.crew{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){
+  .featured{grid-template-columns:1fr}
+  .featured .ph{aspect-ratio:4/3;min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+  .crew{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.person,.crew .person:hover{transition:none;transform:none}}
 .twocol{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start}
 .deflist{border-top:1px solid var(--line)}
 .deflist .row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -349,7 +389,7 @@ footer.site .bottom{margin-top:48px;padding-top:22px;border-top:1px solid var(--
   nav.site .links a.active{color:var(--accent)}
   .hero .col{max-width:100%}
   .proofbar .inner{grid-template-columns:repeat(2,1fr)}
-  .projgrid,.cardgrid.c2,.cardgrid.c3,.cardgrid.c4,.team,.lifecycle{grid-template-columns:1fr}
+  .projgrid,.cardgrid.c2,.cardgrid.c3,.cardgrid.c4,.lifecycle{grid-template-columns:1fr}
   .spinout{grid-template-columns:1fr}
   .spinout .visual{border-left:0;border-top:1px solid var(--line);min-height:300px}
   .twocol{grid-template-columns:1fr;gap:32px}

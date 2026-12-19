@@ -269,6 +269,66 @@
     });
   }
 
+  /* ---------- team (About): select a card to bring it to the featured spot ----------
+     The card that was featured takes the selected card's place in the grid, as on
+     inlikeflynn.io. About.html#john-josserand opens with John featured. */
+  function featureTeamCard(card, how) {
+    const view = card && card.closest("main");
+    const stage = view && view.querySelector("[data-team-stage]");
+    const grid = view && view.querySelector("[data-team-grid]");
+    if (!stage || !grid || card.parentNode !== grid) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const swap = () => {
+      const current = stage.querySelector(".person");
+      grid.insertBefore(current, card);
+      stage.appendChild(card);
+      current.classList.remove("featured");
+      card.classList.add("featured");
+      current.querySelector(".person-focus").disabled = false;
+      card.querySelector(".person-focus").disabled = true;
+      const img = card.querySelector(".ph-img");
+      if (img) img.loading = "eager";
+      const label = view.querySelector("#team-feature-h");
+      if (label) label.textContent = card.getAttribute("data-group") || "Featured";
+    };
+    const after = () => {
+      const top = view.querySelector("#team-top");
+      if (how === "load") {
+        if (top && location.hash.slice(1) === card.id) top.scrollIntoView({ block: "start", behavior: "instant" });
+        return;
+      }
+      if (top) top.scrollIntoView({ block: "start", behavior: reduce ? "instant" : "smooth" });
+      if (how === "key" || how === "hash") card.focus({ preventScroll: true }); // moving a node drops focus
+      const live = view.querySelector("#team-live");
+      const name = card.querySelector(".person-name");
+      if (live && name) live.textContent = name.textContent.trim() + " is now at the top.";
+    };
+    if (how !== "hash" && how !== "load") {
+      try { history.replaceState(Object.assign({}, history.state), "", "#" + card.id); } catch (e) {}
+    }
+    if (document.startViewTransition && !reduce && how !== "load") {
+      document.startViewTransition(swap).updateCallbackDone.then(after, after);
+    } else { swap(); after(); }
+  }
+  function teamFromHash(how) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el && el.classList.contains("person")) featureTeamCard(el, how);
+  }
+  function bindTeam(scope) {
+    const grid = scope.querySelector("[data-team-grid]");
+    if (!grid || grid.dataset.bound) return;
+    grid.dataset.bound = "1";
+    grid.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return; // LinkedIn buttons keep working
+      const card = e.target.closest(".person");
+      featureTeamCard(card, e.detail === 0 ? "key" : "pointer"); // detail 0 = keyboard-activated button
+    });
+    teamFromHash("load");
+  }
+  addEventListener("hashchange", () => teamFromHash("hash"));
+  addEventListener("em:hash", () => teamFromHash("hash")); // same-page #links handled by the router
+
   window.EMEnhance = function (scope) {
     scope = scope || document;
     injectFilters();
@@ -279,6 +339,7 @@
     bindProofbar(scope);
     bindChips(scope);
     bindPortals(scope);
+    bindTeam(scope);
   };
 
   bindMenu();

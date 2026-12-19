@@ -35,7 +35,7 @@ TEXT_OF = {g.lower(): t for g, t, _ in PAGES}
 # Visual-only parts of the graphical pages: decoration, the live embed, and
 # controls that need JavaScript.
 DROP = [".arw", ".flynn-reveal", ".dot", "[aria-hidden=true]", ".live-tag", ".visual-link",
-        ".filters", "[data-filter-status]", ".legend", ".slot-empty", ".crumb", ".sr-only"]
+        ".filters", "[data-filter-status]", ".legend", ".slot-empty", ".crumb", ".sr-only", ".crew-hint", ".person .ph"]
 
 BLOCK = {"p", "h1", "h2", "h3", "h4", "ul", "ol", "li", "dl", "dt", "dd", "hr", "section",
          "article", "header", "div", "blockquote"}
@@ -113,7 +113,7 @@ def block(node, out):
         out.append(para(f"<strong>{squash(inline(node))}</strong>"))
     elif "eyebrow" in cls:
         out.append(para(f"<em>{squash(inline(node))}</em>"))
-    elif "n" in cls or "badge" in cls or "rl" in cls:
+    elif cls & {"n", "badge", "rl", "person-role", "person-org"}:
         out.append(para(f"<small>{squash(inline(node))}</small>"))
     elif cls & {"cta-row", "actions"}:
         out.append(links_line(node.find_all("a")))
@@ -204,6 +204,9 @@ def block(node, out):
     elif name in {"ol", "ul"}:
         inner = []
         for li in node.find_all("li", recursive=False):
+            if not any(isinstance(c, Tag) and c.name in BLOCK for c in li.children):
+                inner.append(f"<li>{squash(inline(li))}</li>")  # a short item stays one line
+                continue
             parts = []
             for c in li.children:
                 block(c, parts)
